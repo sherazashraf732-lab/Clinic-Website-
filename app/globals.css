@@ -1,0 +1,594 @@
+/*
+ * NORTHFIELD FAMILY MEDICINE — DESIGN SYSTEM
+ * Concept: "QUIET PULSE"
+ *
+ * The whole identity is built from a single ECG trace: one amber line moving
+ * across bone paper over a sage instrument grid. The trace is the logo mark,
+ * the divider, the loading state, the visit timeline and the hero itself.
+ * Ink is a deep pine black (never pure black), surfaces are bone paper,
+ * and amber is the only accent — used like a signal, never as decoration.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* — surfaces — */
+  --bone: #f4f3ec;
+  --paper: #faf9f4;
+  --panel: #e8e6da;
+  /* — ink — */
+  --ink: #0f1a17;
+  --ink-soft: #3a4a44;
+  --ink-mute: #66756d;
+  /* — pine — */
+  --pine: #1d3a33;
+  --pine-deep: #12241f;
+  --pine-light: #2c5247;
+  /* — sage — */
+  --sage: #9cb0a4;
+  --sage-light: #c7d3c9;
+  --sage-dark: #6f8579;
+  /* — the one accent — */
+  --accent: #c0711c;
+  --accent-text: #94550f;
+  --accent-soft: #f0dcc0;
+  /* — status — */
+  --open: #2f7d5b;
+
+  --hairline: rgba(15, 26, 23, 0.12);
+  --hairline-strong: rgba(15, 26, 23, 0.22);
+  --hairline-light: rgba(244, 243, 236, 0.16);
+
+  --header-h: 96px;
+  --header-h-compact: 68px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 24px;
+
+  /* live, set by the SpotlightGrid component */
+  --mx: 50%;
+  --my: 50%;
+}
+
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h-compact) + 16px);
+  }
+
+  /* Lenis owns scrolling when it is active. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--bone);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  body[data-scroll-locked="true"] {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 600;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Native cursor stays on form fields even with the custom cursor active. */
+  body[data-custom-cursor="true"],
+  body[data-custom-cursor="true"] * {
+    cursor: none;
+  }
+  body[data-custom-cursor="true"] :is(input, textarea, select, [contenteditable="true"]) {
+    cursor: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Layout shell ------------------------------------------------------- */
+  .shell {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+  }
+
+  .shell-wide {
+    width: 100%;
+    max-width: 1760px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3vw, 2.75rem);
+  }
+
+  /* The instrument grid the trace runs on. */
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, rgba(111, 133, 121, 0.13) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(111, 133, 121, 0.13) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .grid-paper-fine {
+    background-image:
+      linear-gradient(to right, rgba(111, 133, 121, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(111, 133, 121, 0.1) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .grid-paper-dark {
+    background-image:
+      linear-gradient(to right, rgba(244, 243, 236, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 243, 236, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Type helpers ------------------------------------------------------- */
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .readout {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .balance {
+    text-wrap: balance;
+  }
+
+  .prose-editorial {
+    max-width: 65ch;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-editorial > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-editorial h2 {
+    margin-top: 2.2em;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    color: var(--ink);
+  }
+  .prose-editorial h3 {
+    margin-top: 1.8em;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .prose-editorial strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .prose-editorial a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .prose-editorial ul,
+  .prose-editorial ol {
+    padding-left: 1.2rem;
+  }
+  .prose-editorial ul {
+    list-style: none;
+  }
+  .prose-editorial ul > li {
+    position: relative;
+    padding-left: 1rem;
+  }
+  .prose-editorial ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.74em;
+    width: 7px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .prose-editorial ol {
+    list-style: decimal;
+  }
+  .prose-editorial li + li {
+    margin-top: 0.5em;
+  }
+  .prose-editorial blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* Link that draws its underline from the left. */
+  .link-draw {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: inherit;
+  }
+  .link-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Primary button: fill wipes up from the bottom, arrow nudges right. */
+  .btn-wipe {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-wipe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0.12;
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease-out);
+  }
+  .btn-wipe:hover::before,
+  .btn-wipe:focus-visible::before {
+    transform: translateY(0);
+  }
+  .btn-wipe .btn-arrow {
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn-wipe:hover .btn-arrow,
+  .btn-wipe:focus-visible .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Hairline rules ----------------------------------------------------- */
+  .rule {
+    height: 1px;
+    width: 100%;
+    background: var(--hairline);
+  }
+  .rule-light {
+    height: 1px;
+    width: 100%;
+    background: var(--hairline-light);
+  }
+
+  /* Surfaces ----------------------------------------------------------- */
+  .plate {
+    position: relative;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  .ticket {
+    background: var(--paper);
+    box-shadow:
+      var(--shadow-soft, 0 1px 2px rgba(15, 26, 23, 0.04)),
+      0 24px 60px -34px rgba(15, 26, 23, 0.4);
+  }
+
+  /* Form fields -------------------------------------------------------- */
+  .field-label {
+    display: block;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 4px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--paper);
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    color: var(--ink);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      background 0.25s ease;
+  }
+  .field-input::placeholder {
+    color: var(--ink-mute);
+  }
+  .field-input:hover {
+    border-color: var(--sage-dark);
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(192, 113, 28, 0.16);
+    background: #ffffff;
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: #a3341f;
+    background: #fdf5f3;
+  }
+
+  .field-hint {
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+    color: var(--ink-mute);
+  }
+  .field-error {
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+    color: #972c18;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+}
+
+@layer utilities {
+  .text-mute {
+    color: var(--ink-mute);
+  }
+  .text-soft {
+    color: var(--ink-soft);
+  }
+  .hairline {
+    border-color: var(--hairline);
+  }
+  .hairline-light {
+    border-color: var(--hairline-light);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .clip-reveal {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Scrollbar, quietly on brand. */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bone);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--sage);
+    border: 3px solid var(--bone);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--sage-dark);
+  }
+}
+
+/* Visually hidden but focusable (skip link). */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* -------------------------------- DASHBOARD ------------------------------- */
+@layer components {
+  .dash-panel {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+  }
+
+  .dash-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .dash-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .dash-table th {
+    text-align: left;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  .dash-table td {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+  }
+  .dash-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .rail-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 38px;
+    padding: 0.45rem 0.7rem;
+    border-left: 2px solid transparent;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .rail-link:hover {
+    color: var(--ink);
+    background: rgba(15, 26, 23, 0.035);
+  }
+  .rail-link[data-active="true"] {
+    color: var(--ink);
+    border-left-color: var(--accent);
+    background: rgba(192, 113, 28, 0.07);
+    font-weight: 500;
+  }
+
+  .demo-banner {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+  }
+
+  .severity-urgent {
+    color: #972c18;
+    border-color: rgba(151, 44, 24, 0.35);
+    background: rgba(151, 44, 24, 0.07);
+  }
+  .severity-high {
+    color: var(--accent-text);
+    border-color: rgba(192, 113, 28, 0.4);
+    background: rgba(192, 113, 28, 0.08);
+  }
+  .severity-warn {
+    color: #6b5411;
+    border-color: rgba(107, 84, 17, 0.28);
+    background: rgba(107, 84, 17, 0.06);
+  }
+  .severity-info {
+    color: var(--ink-soft);
+    border-color: var(--hairline);
+    background: transparent;
+  }
+
+  .key-hint {
+    display: inline-flex;
+    min-width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 2px;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6rem;
+    color: var(--ink-mute);
+  }
+
+  .phone-bubble-out {
+    background: var(--pine);
+    color: var(--bone);
+    border-radius: 10px 10px 2px 10px;
+  }
+  .phone-bubble-in {
+    background: var(--panel);
+    color: var(--ink);
+    border-radius: 10px 10px 10px 2px;
+  }
+}

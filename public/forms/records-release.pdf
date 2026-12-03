@@ -1,0 +1,98 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2713 >>
+stream
+0.06 0.1 0.09 rg
+BT /F2 20 Tf 56 742 Td (Authorization to Release Records) Tj ET
+0.4 0.46 0.43 rg
+BT /F1 9 Tf 56 726 Td (Northfield Family Medicine · Phone \(512\) 555-0142 · Fax \(512\) 555-0143) Tj ET
+0.06 0.1 0.09 RG
+0.75 w
+56 714 m 556 714 l S
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 690 Td (PATIENT) Tj ET
+0.85 0.86 0.82 RG
+56 684 m 556 684 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 664 Td (Full name  ______________________________) Tj ET
+BT /F1 10 Tf 56 640 Td (Date of birth  ______________________________) Tj ET
+BT /F1 10 Tf 56 616 Td (Phone  ______________________________) Tj ET
+BT /F1 10 Tf 56 592 Td (Email  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 564 Td (RECORDS REQUESTED) Tj ET
+0.85 0.86 0.82 RG
+56 558 m 556 558 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 538 Td (Description of records  ______________________________) Tj ET
+BT /F1 10 Tf 56 514 Td (Date range  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 486 Td (RELEASE TO) Tj ET
+0.85 0.86 0.82 RG
+56 480 m 556 480 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 460 Td (Recipient name  ______________________________) Tj ET
+BT /F1 10 Tf 56 436 Td (Organization  ______________________________) Tj ET
+BT /F1 10 Tf 56 412 Td (Address or fax  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 384 Td (DELIVERY METHOD) Tj ET
+0.85 0.86 0.82 RG
+56 378 m 556 378 l S
+0.23 0.29 0.27 rg
+0.06 0.1 0.09 RG
+56 356 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 358 Td (Patient portal) Tj ET
+0.06 0.1 0.09 RG
+56 338 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 340 Td (Encrypted email) Tj ET
+0.06 0.1 0.09 RG
+56 320 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 322 Td (Postal mail) Tj ET
+0.06 0.1 0.09 RG
+56 302 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 304 Td (Pick up in person) Tj ET
+0.23 0.29 0.27 rg
+BT /F1 9 Tf 56 276 Td (I authorize Northfield Family Medicine to use and disclose the protected health information described) Tj ET
+BT /F1 9 Tf 56 263 Td (above for the purpose of continuity of care. I understand this authorization is voluntary, that) Tj ET
+BT /F1 9 Tf 56 250 Td (treatment is not conditioned on signing it, and that I may revoke it in writing at any time except where) Tj ET
+BT /F1 9 Tf 56 237 Td (action has already been taken. Records will be released after identity verification.) Tj ET
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 212 Td (Signature  ______________________________) Tj ET
+BT /F1 10 Tf 56 188 Td (Date  ______________________________) Tj ET
+BT /F1 10 Tf 56 164 Td (Witness \(if collected in person\)  ______________________________) Tj ET
+0.5 0.55 0.52 rg
+BT /F1 7.5 Tf 56 48 Td (Demo form. Not a real medical practice. TODO\(content\): replace with reviewed clinic forms.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3215
+%%EOF

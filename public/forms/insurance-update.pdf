@@ -1,0 +1,98 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2608 >>
+stream
+0.06 0.1 0.09 rg
+BT /F2 20 Tf 56 742 Td (Insurance Update) Tj ET
+0.4 0.46 0.43 rg
+BT /F1 9 Tf 56 726 Td (Northfield Family Medicine · Please bring your card to your next visit) Tj ET
+0.06 0.1 0.09 RG
+0.75 w
+56 714 m 556 714 l S
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 690 Td (PATIENT) Tj ET
+0.85 0.86 0.82 RG
+56 684 m 556 684 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 664 Td (Full name  ______________________________) Tj ET
+BT /F1 10 Tf 56 640 Td (Date of birth  ______________________________) Tj ET
+BT /F1 10 Tf 56 616 Td (Phone  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 588 Td (PRIMARY INSURANCE) Tj ET
+0.85 0.86 0.82 RG
+56 582 m 556 582 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 562 Td (Carrier  ______________________________) Tj ET
+BT /F1 10 Tf 56 538 Td (Plan name  ______________________________) Tj ET
+BT /F1 10 Tf 56 514 Td (Member ID  ______________________________) Tj ET
+BT /F1 10 Tf 56 490 Td (Group number  ______________________________) Tj ET
+BT /F1 10 Tf 56 466 Td (Effective date  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 438 Td (SECONDARY INSURANCE \(IF ANY\)) Tj ET
+0.85 0.86 0.82 RG
+56 432 m 556 432 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 412 Td (Carrier  ______________________________) Tj ET
+BT /F1 10 Tf 56 388 Td (Member ID  ______________________________) Tj ET
+BT /F1 10 Tf 56 364 Td (Relationship to subscriber  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 336 Td (REASON FOR UPDATE) Tj ET
+0.85 0.86 0.82 RG
+56 330 m 556 330 l S
+0.23 0.29 0.27 rg
+0.06 0.1 0.09 RG
+56 308 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 310 Td (New plan) Tj ET
+0.06 0.1 0.09 RG
+56 290 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 292 Td (Plan changed) Tj ET
+0.06 0.1 0.09 RG
+56 272 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 274 Td (Card reissued) Tj ET
+0.06 0.1 0.09 RG
+56 254 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 256 Td (Coverage ended) Tj ET
+0.23 0.29 0.27 rg
+BT /F1 9 Tf 56 228 Td (I confirm the insurance information above is current and authorize Northfield Family Medicine to verify) Tj ET
+BT /F1 9 Tf 56 215 Td (eligibility and submit claims to this plan. I understand I am responsible for any amount not covered,) Tj ET
+BT /F1 9 Tf 56 202 Td (and that the practice will provide a good-faith estimate on request.) Tj ET
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 177 Td (Signature  ______________________________) Tj ET
+BT /F1 10 Tf 56 153 Td (Date  ______________________________) Tj ET
+0.5 0.55 0.52 rg
+BT /F1 7.5 Tf 56 48 Td (Demo form. Not a real medical practice. TODO\(content\): replace with reviewed clinic forms.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3110
+%%EOF

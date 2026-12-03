@@ -1,0 +1,136 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3377 >>
+stream
+0.06 0.1 0.09 rg
+BT /F2 20 Tf 56 742 Td (New Patient Intake) Tj ET
+0.4 0.46 0.43 rg
+BT /F1 9 Tf 56 726 Td (Northfield Family Medicine · 4410 N Lamar Blvd, Suite 200, Austin, TX 78756) Tj ET
+0.06 0.1 0.09 RG
+0.75 w
+56 714 m 556 714 l S
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 690 Td (PATIENT INFORMATION) Tj ET
+0.85 0.86 0.82 RG
+56 684 m 556 684 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 664 Td (Full name  ______________________________) Tj ET
+BT /F1 10 Tf 56 640 Td (Date of birth  ______________________________) Tj ET
+BT /F1 10 Tf 56 616 Td (Address  ______________________________) Tj ET
+BT /F1 10 Tf 56 592 Td (Phone  ______________________________) Tj ET
+BT /F1 10 Tf 56 568 Td (Email  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 540 Td (INSURANCE) Tj ET
+0.85 0.86 0.82 RG
+56 534 m 556 534 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 514 Td (Carrier  ______________________________) Tj ET
+BT /F1 10 Tf 56 490 Td (Member ID  ______________________________) Tj ET
+BT /F1 10 Tf 56 466 Td (Group number  ______________________________) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 438 Td (CURRENT MEDICATIONS) Tj ET
+0.85 0.86 0.82 RG
+56 432 m 556 432 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 412 Td (1.) Tj ET
+0.8 0.81 0.77 RG
+56 399 m 556 399 l S
+BT /F1 10 Tf 56 388 Td (2.) Tj ET
+0.8 0.81 0.77 RG
+56 375 m 556 375 l S
+BT /F1 10 Tf 56 364 Td (3.) Tj ET
+0.8 0.81 0.77 RG
+56 351 m 556 351 l S
+BT /F1 10 Tf 56 340 Td (4.) Tj ET
+0.8 0.81 0.77 RG
+56 327 m 556 327 l S
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 312 Td (ALLERGIES) Tj ET
+0.85 0.86 0.82 RG
+56 306 m 556 306 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 286 Td (1.) Tj ET
+0.8 0.81 0.77 RG
+56 273 m 556 273 l S
+BT /F1 10 Tf 56 262 Td (2.) Tj ET
+0.8 0.81 0.77 RG
+56 249 m 556 249 l S
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 234 Td (MEDICAL HISTORY \(CHECK ALL THAT APPLY\)) Tj ET
+0.85 0.86 0.82 RG
+56 228 m 556 228 l S
+0.23 0.29 0.27 rg
+0.06 0.1 0.09 RG
+56 206 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 208 Td (Diabetes / prediabetes) Tj ET
+0.06 0.1 0.09 RG
+56 188 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 190 Td (High blood pressure) Tj ET
+0.06 0.1 0.09 RG
+56 170 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 172 Td (High cholesterol) Tj ET
+0.06 0.1 0.09 RG
+56 152 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 154 Td (Asthma or COPD) Tj ET
+0.06 0.1 0.09 RG
+56 134 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 136 Td (Thyroid condition) Tj ET
+0.06 0.1 0.09 RG
+56 116 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 118 Td (Heart disease) Tj ET
+0.06 0.1 0.09 RG
+56 98 8 8 re S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 70 100 Td (None of the above) Tj ET
+0.06 0.1 0.09 rg
+BT /F2 11 Tf 56 72 Td (EMERGENCY CONTACT) Tj ET
+0.85 0.86 0.82 RG
+56 66 m 556 66 l S
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 46 Td (Name and relationship  ______________________________) Tj ET
+BT /F1 10 Tf 56 22 Td (Phone  ______________________________) Tj ET
+0.23 0.29 0.27 rg
+BT /F1 9 Tf 56 -6 Td (I confirm the information above is accurate to the best of my knowledge and authorize Northfield Family) Tj ET
+BT /F1 9 Tf 56 -19 Td (Medicine to contact me about appointments and results.) Tj ET
+0.23 0.29 0.27 rg
+BT /F1 10 Tf 56 -44 Td (Signature  ______________________________) Tj ET
+BT /F1 10 Tf 56 -68 Td (Date  ______________________________) Tj ET
+0.5 0.55 0.52 rg
+BT /F1 7.5 Tf 56 48 Td (Demo form. Not a real medical practice. TODO\(content\): replace with reviewed clinic forms.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3879
+%%EOF

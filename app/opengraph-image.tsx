@@ -15,8 +15,8 @@ export default function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#F4F3EC",
-        color: "#0F1A17",
+        background: "#F5F1E8",
+        color: "#0E2A22",
         padding: "64px 72px",
         fontFamily: "Georgia, serif",
       }}
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
           style={{
             width: 44,
             height: 44,
-            background: "#1D3A33",
+            background: "#0F3A2E",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -36,7 +36,7 @@ export default function OpengraphImage() {
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
             <path
               d="M2 13h3.2l1.4-4.6 2.1 9.2L11 6.6l2.2 10.1 1.6-3.7H22"
-              stroke="#C0711C"
+              stroke="#5EE6A0"
               strokeWidth="1.7"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -81,13 +81,13 @@ export default function OpengraphImage() {
         <svg width="860" height="60" viewBox="0 0 860 60" fill="none">
           <path
             d="M0 34h150l8-4 8 12 8-24 10 38 10-22h120l8-2 8 6 8-6h140l10-5 8 14 8-9h130l8-3 8 8 8-8h112"
-            stroke="#C0711C"
+            stroke="#5EE6A0"
             strokeWidth="2"
             strokeLinecap="round"
           />
           <path
             d="M0 34h860"
-            stroke="#0F1A17"
+            stroke="#0E2A22"
             strokeOpacity="0.12"
             strokeWidth="1"
             strokeDasharray="2 8"

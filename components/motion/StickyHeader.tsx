@@ -9,7 +9,6 @@ import { mainNav, type NavItem } from "@/lib/data/navigation";
 import { cn, getClinicStatus, telHref, type ClinicStatus } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { Button } from "@/components/ui/Button";
 
 /**
  * Animation 5 — Sticky shrinking header + Animation 7 — animated mega dropdowns.
@@ -113,7 +112,7 @@ function NavDropdown({ item }: { item: NavItem }) {
         aria-haspopup="true"
         onFocus={() => setOpen(true)}
         onKeyDown={onTriggerKeyDown}
-        className="flex items-center gap-1.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.13em] text-ink-soft transition-colors hover:text-ink"
+        className="flex items-center gap-1.5 py-2 text-[13px] font-medium text-cream/80 transition-colors hover:text-mint"
       >
         {item.label}
         <ChevronDown
@@ -255,16 +254,16 @@ export function StickyHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-transform duration-500",
+        "animate-header-in fixed inset-x-0 top-0 z-50 transition-transform duration-500",
         hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
       )}
     >
       <div
         className={cn(
-          "border-b transition-[background-color,border-color,backdrop-filter] duration-500",
+          "on-dark border-b transition-[background-color,border-color,backdrop-filter] duration-500",
           scrolled || menuOpen
-            ? "border-ink/10 bg-bone/90 backdrop-blur-md supports-[backdrop-filter]:bg-bone/75"
-            : "border-transparent bg-bone/40 backdrop-blur-0",
+            ? "border-white/10 bg-forest/90 backdrop-blur-xl"
+            : "border-transparent bg-transparent",
         )}
       >
         <div
@@ -273,7 +272,7 @@ export function StickyHeader() {
             compact ? "h-16 md:h-[68px]" : "h-20 md:h-24",
           )}
         >
-          <Logo />
+          <Logo tone="light" />
 
           <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
             {mainNav.map((item) =>
@@ -283,7 +282,7 @@ export function StickyHeader() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="py-2 font-mono text-[10.5px] uppercase tracking-[0.13em] text-ink-soft transition-colors hover:text-ink"
+                  className="py-2 text-[13px] font-medium text-cream/80 transition-colors hover:text-mint"
                 >
                   {item.label}
                 </Link>
@@ -293,7 +292,7 @@ export function StickyHeader() {
 
           <div className="flex items-center gap-3 md:gap-5">
             <div
-              className="hidden min-w-[188px] items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft 2xl:flex"
+              className="hidden min-w-[188px] items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-cream/60 2xl:flex"
               aria-live="polite"
               aria-atomic="true"
             >
@@ -311,19 +310,21 @@ export function StickyHeader() {
 
             <a
               href={telHref(clinic.phone)}
-              className="link-draw hidden items-center gap-1.5 text-[12.5px] font-medium text-ink md:flex"
+              className="link-draw hidden items-center gap-1.5 text-[12.5px] font-medium text-cream md:flex"
               aria-label={`Call the clinic at ${clinic.phone}`}
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               {clinic.phone}
             </a>
 
-            <MagneticButton href="/book" size="sm" className="hidden sm:inline-flex">
-              Book a visit
+            <MagneticButton
+              href="/book"
+              size="sm"
+              variant="light"
+              className="hidden rounded-full sm:inline-flex"
+            >
+              Book a Visit
             </MagneticButton>
-            <Button href="/book" size="sm" className="sm:hidden" showArrow={false}>
-              Book
-            </Button>
 
             <button
               type="button"
@@ -331,7 +332,7 @@ export function StickyHeader() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 transition-colors hover:border-ink/40 lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-full border border-cream/25 text-cream transition-colors hover:border-mint hover:text-mint lg:hidden"
             >
               {menuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -347,14 +348,14 @@ export function StickyHeader() {
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-bone transition-opacity duration-300 md:top-[68px] lg:hidden",
+          "fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-forest text-cream transition-opacity duration-300 md:top-[68px] lg:hidden",
           menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
         aria-hidden={!menuOpen}
       >
         <div className="shell flex min-h-full flex-col py-6">
           <nav aria-label="Mobile" className="flex-1">
-            <ul className="divide-y divide-ink/10 border-y border-ink/10">
+            <ul className="divide-y divide-white/10 border-y border-white/10">
               {[
                 { label: "Home", href: "/" },
                 { label: "All services", href: "/services" },
@@ -371,7 +372,7 @@ export function StickyHeader() {
                     href={link.href}
                     tabIndex={menuOpen ? 0 : -1}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between py-4 font-display text-xl font-medium text-ink"
+                    className="flex items-center justify-between py-4 font-display text-2xl text-cream"
                     style={{
                       opacity: menuOpen ? 1 : 0,
                       transform: menuOpen ? "translateY(0)" : "translateY(10px)",
@@ -379,7 +380,7 @@ export function StickyHeader() {
                     }}
                   >
                     {link.label}
-                    <ArrowRight className="h-4 w-4 text-ink-mute" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-cream/50" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -387,16 +388,22 @@ export function StickyHeader() {
           </nav>
 
           <div className="mt-6 space-y-3 pb-6">
-            <MagneticButton href="/book" fullWidth onClick={() => setMenuOpen(false)}>
-              Book a visit
+            <MagneticButton
+              href="/book"
+              fullWidth
+              variant="light"
+              className="rounded-full"
+              onClick={() => setMenuOpen(false)}
+            >
+              Book a Visit
             </MagneticButton>
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-ink-soft">
+            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-cream/70">
               <a href={telHref(clinic.phone)} className="link-draw">
                 {clinic.phone}
               </a>
               <span>{clinic.hours.mon_fri}</span>
             </div>
-            <p className="text-[12px] text-ink-mute">
+            <p className="text-[12px] text-cream/50">
               If this is a medical emergency, call 911.
             </p>
           </div>

@@ -270,7 +270,7 @@ function RevenueDemo() {
                       : previous.filter((id) => id !== leak.id),
                   )
                 }
-                className="h-3.5 w-3.5 accent-[#C0711C]"
+                className="h-3.5 w-3.5 accent-[#5EE6A0]"
               />
               <span className="min-w-0 flex-1 text-ink-soft">{leak.label}</span>
               <span className="readout text-[11px] text-ink">{money(leak.cents)}</span>

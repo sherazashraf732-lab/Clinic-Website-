@@ -36,7 +36,7 @@ export default function BookPage() {
             answers at{" "}
             <a
               href={telHref(clinic.phone)}
-              className="text-ink underline underline-offset-4"
+              className="text-mint underline underline-offset-4"
             >
               {clinic.phone}
             </a>

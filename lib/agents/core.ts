@@ -205,8 +205,19 @@ function insertApproval(
   });
 }
 
-function createTask(ctx: AgentContext, action: ActionInput, findingId: string): Task {
+function createTask(ctx: AgentContext, action: ActionInput, findingId: string): Task | null {
   return mutateDb((db) => {
+    // Same dedupe idea as agent_findings: an open task with the same role and
+    // title is already on the list, so re-running an agent never duplicates it.
+    const duplicate = db.tasks.some(
+      (t) =>
+        t.clinic_id === ctx.clinicId &&
+        t.status === "open" &&
+        t.assigned_role === action.task!.assignedRole &&
+        t.title === action.task!.title,
+    );
+    if (duplicate) return null;
+
     const task: Task = {
       ...rowBase(ctx.clinicId),
       assigned_role: action.task!.assignedRole,

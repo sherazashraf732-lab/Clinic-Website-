@@ -1,6 +1,33 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
 import { clinic } from "@/lib/data/clinic";
+
+// Teach tailwind-merge our custom font-size tokens, otherwise it treats
+// `text-display-xl` as a colour and drops it when `text-ink` is also present.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [
+        {
+          text: [
+            "display-xl",
+            "display-l",
+            "display-m",
+            "heading",
+            "subheading",
+            "body-lg",
+            "body",
+            "small",
+            "micro",
+            "eyebrow",
+            "quote",
+            "mega",
+          ],
+        },
+      ],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

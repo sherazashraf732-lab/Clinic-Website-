@@ -103,24 +103,24 @@ export function MapBlock({ className }: { className?: string }) {
         <path
           d="M455 360 Q360 355 300 320 T214 168"
           fill="none"
-          stroke="#C0711C"
+          stroke="#5EE6A0"
           strokeWidth="1.6"
           strokeDasharray="4 5"
         />
 
         {/* clinic marker */}
         <g>
-          <circle cx="214" cy="168" r="26" fill="#C0711C" opacity="0.12" />
-          <circle cx="214" cy="168" r="15" fill="#C0711C" opacity="0.2" />
+          <circle cx="214" cy="168" r="26" fill="#5EE6A0" opacity="0.12" />
+          <circle cx="214" cy="168" r="15" fill="#5EE6A0" opacity="0.2" />
           <circle
             cx="214"
             cy="168"
             r="6"
-            fill="#C0711C"
+            fill="#5EE6A0"
             stroke="#FAF9F4"
             strokeWidth="2"
           />
-          <rect x="228" y="132" width="176" height="34" fill="#0F1A17" />
+          <rect x="228" y="132" width="176" height="34" fill="#0E2A22" />
           <text
             x="240"
             y="147"

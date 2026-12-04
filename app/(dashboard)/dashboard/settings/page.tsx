@@ -72,6 +72,7 @@ export default function SettingsPage({
         </Panel>
 
         <Panel title="Hours">
+          <div className="overflow-x-auto">
           <table className="dash-table">
             <thead>
               <tr>
@@ -93,6 +94,7 @@ export default function SettingsPage({
               })}
             </tbody>
           </table>
+          </div>
           <p className="mt-2 text-[10.5px] leading-relaxed text-ink-mute">
             Scheduling and quiet hours read the same records. Per-clinician schedules live in{" "}
             <code className="readout">schedules</code>; the agent schedule is in{" "}
@@ -102,6 +104,7 @@ export default function SettingsPage({
       </div>
 
       <Panel title="Staff and roles" className="mt-4">
+        <div className="relative overflow-x-auto">
         <table className="dash-table">
           <thead>
             <tr>
@@ -146,6 +149,7 @@ export default function SettingsPage({
             ))}
           </tbody>
         </table>
+        </div>
         <p className="mt-2 text-[10.5px] text-ink-mute">
           Front desk cannot open revenue. Billing cannot open journeys. Only clinicians edit
           routing rules; only owners change agent settings and staff.

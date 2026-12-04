@@ -91,7 +91,7 @@ export function BackToTop() {
           cy="24"
           r={RADIUS}
           fill="none"
-          stroke="#C0711C"
+          stroke="#5EE6A0"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}

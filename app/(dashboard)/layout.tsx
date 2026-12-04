@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { requireSession } from "@/lib/auth/server";
 import { ROLE_LABELS } from "@/lib/auth/roles";
@@ -42,12 +41,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
       <header className="sticky top-0 z-40 border-b border-ink/15 bg-bone/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1560px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-2.5">
-          <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="Northfield staff console">
-            <Logo />
+          <div className="flex items-center gap-2.5">
+            <Logo href="/dashboard" />
             <span className="hidden border-l border-ink/15 pl-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-mute lg:inline">
               Staff console
             </span>
-          </Link>
+          </div>
 
           <span className="hidden text-[12px] text-ink-soft xl:inline">{clinicRow.name}</span>
 

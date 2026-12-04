@@ -10,40 +10,67 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bone: "#F4F3EC",
-        paper: "#FAF9F4",
-        panel: "#E8E6DA",
+        /* Emerald Care — the public design system. Old Quiet Pulse tokens stay
+           so the dashboard keeps working unchanged. */
+        forest: {
+          DEFAULT: "#0A241D",
+          950: "#071A14",
+          900: "#0F3A2E",
+          800: "#123F33",
+        },
+        mint: {
+          DEFAULT: "#5EE6A0",
+          soft: "#86DCA5",
+          glow: "rgba(94,230,160,0.45)",
+        },
+        cream: {
+          DEFAULT: "#F5F1E8",
+          deep: "#EDE7D9",
+          ink: "#0E2A22",
+        },
+        bone: "#F5F1E8",
+        paper: "#FBF8F0",
+        panel: "#E9E3D5",
         ink: {
-          DEFAULT: "#0F1A17",
-          soft: "#3A4A44",
-          mute: "#66756D",
+          DEFAULT: "#0E2A22",
+          soft: "#29463C",
+          mute: "#5E756B",
         },
         pine: {
-          DEFAULT: "#1D3A33",
-          deep: "#12241F",
-          light: "#2C5247",
+          DEFAULT: "#0F3A2E",
+          deep: "#0A241D",
+          light: "#1A5A45",
         },
         sage: {
-          DEFAULT: "#9CB0A4",
-          light: "#C7D3C9",
-          dark: "#6F8579",
+          DEFAULT: "#86A795",
+          light: "#C3D6C8",
+          dark: "#5E7D6C",
         },
         accent: {
-          DEFAULT: "#C0711C",
-          text: "#94550F",
-          soft: "#F0DCC0",
+          DEFAULT: "#5EE6A0",
+          text: "#0A6B47",
+          soft: "#D8F7E5",
         },
         open: "#2F7D5B",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-serif)", "Georgia", "serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
         "display-xl": [
-          "clamp(3.1rem, 7.4vw, 7.2rem)",
-          { lineHeight: "0.92", letterSpacing: "-0.035em" },
+          "clamp(3.4rem, 7.2vw, 7rem)",
+          { lineHeight: "0.94", letterSpacing: "-0.02em" },
+        ],
+        mega: [
+          "clamp(4rem, 10vw, 9rem)",
+          { lineHeight: "0.88", letterSpacing: "-0.03em" },
+        ],
+        quote: [
+          "clamp(2rem, 3.4vw, 3.1rem)",
+          { lineHeight: "1.05", letterSpacing: "-0.015em" },
         ],
         "display-l": [
           "clamp(2.5rem, 5.4vw, 4.8rem)",
@@ -77,6 +104,9 @@ const config: Config = {
         pill: "999px",
       },
       boxShadow: {
+        glow: "0 0 12px rgba(94,230,160,0.55), 0 0 40px rgba(94,230,160,0.25)",
+        "glow-soft": "0 0 30px rgba(94,230,160,0.18)",
+        glass: "0 24px 80px -30px rgba(0,0,0,0.65)",
         soft: "0 1px 2px rgba(15,26,23,0.04), 0 12px 32px -18px rgba(15,26,23,0.28)",
         lift: "0 2px 6px rgba(15,26,23,0.05), 0 28px 60px -30px rgba(15,26,23,0.35)",
         hair: "inset 0 0 0 1px rgba(15,26,23,0.09)",

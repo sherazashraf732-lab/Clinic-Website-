@@ -581,7 +581,7 @@ export function BookingFlow() {
                           value={option}
                           checked={reason === option}
                           onChange={() => setReason(option)}
-                          className="h-4 w-4 accent-[#1D3A33]"
+                          className="h-4 w-4 accent-[#0F3A2E]"
                         />
                         {option}
                       </label>
@@ -619,7 +619,7 @@ export function BookingFlow() {
                             name="patientStatus"
                             checked={patientStatus === option.value}
                             onChange={() => setPatientStatus(option.value)}
-                            className="h-4 w-4 accent-[#1D3A33]"
+                            className="h-4 w-4 accent-[#0F3A2E]"
                           />
                           {option.label}
                         </span>
@@ -678,7 +678,7 @@ export function BookingFlow() {
                         name="doctor"
                         checked={doctorId === "any"}
                         onChange={() => chooseDoctor("any")}
-                        className="h-4 w-4 accent-[#1D3A33]"
+                        className="h-4 w-4 accent-[#0F3A2E]"
                       />
                       <span>
                         <span className="block text-[14px] font-medium text-ink">
@@ -716,7 +716,7 @@ export function BookingFlow() {
                             checked={doctorId === doctor.slug}
                             onChange={() => chooseDoctor(doctor.slug)}
                             disabled={unavailable}
-                            className="h-4 w-4 accent-[#1D3A33]"
+                            className="h-4 w-4 accent-[#0F3A2E]"
                           />
                           <span>
                             <span className="block text-[14px] font-medium text-ink">

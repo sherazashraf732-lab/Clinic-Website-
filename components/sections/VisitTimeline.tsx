@@ -129,12 +129,12 @@ export function VisitTimeline() {
               ref={pathRef}
               d={TRACE_PATH}
               fill="none"
-              stroke="#C0711C"
+              stroke="#5EE6A0"
               strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle ref={dotRef} r="4" fill="#C0711C" cx="0" cy="112" />
+            <circle ref={dotRef} r="4" fill="#5EE6A0" cx="0" cy="112" />
             {BEATS.map((x) => (
               <g key={x}>
                 <circle
@@ -145,7 +145,7 @@ export function VisitTimeline() {
                   stroke="rgba(15,26,23,0.18)"
                   strokeWidth="1"
                 />
-                <circle cx={x} cy="112" r="2" fill="#0F1A17" opacity="0.35" />
+                <circle cx={x} cy="112" r="2" fill="#0E2A22" opacity="0.35" />
               </g>
             ))}
           </svg>

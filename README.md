@@ -8,22 +8,40 @@ clinic in North Austin, Texas.
 
 ---
 
-## Design system — “Quiet Pulse”
+## Design system — “Emerald Care”
 
-The identity is built from one ECG trace. That trace is the logo mark, the section
-divider, the visit timeline, the loading state, the 404 and the live hero canvas.
+The public site now leads with a deep forest stage, mint light and a single ECG
+pulse. The dashboard keeps its layout and shares the same colour tokens.
 
-- **Palette:** bone `#F4F3EC`, paper `#FAF9F4`, panel `#E8E6DA`, ink `#0F1A17`,
-  pine `#1D3A33`, sage `#9CB0A4`, one accent — amber `#C0711C` (`#94550F` for small
-  text), plus a status green `#2F7D5B`.
-- **Type:** Bricolage Grotesque (display), Instrument Sans (body), JetBrains Mono
-  (readouts, eyebrows, medical data).
-- **Tokens** live in two places and must stay in sync:
-  `tailwind.config.ts` (Tailwind theme) and `app/globals.css` (CSS variables,
-  component classes `.shell`, `.grid-paper`, `.btn-wipe`, `.link-draw`, `.field-input`).
-- **Concept rules:** no purple/blue gradients, no glassmorphism, no emoji, no stock
-  3D, no rounded three-column template. Square corners, hairline rules, asymmetric
-  editorial grids, one accent used as a signal.
+- **Palette:** forest `#0A241D`, deep emerald `#0F3A2E`, glass panel `#123F33`
+  at 70%, mint `#5EE6A0`, cream `#F5F1E8`, ink on cream `#0E2A22`, muted text
+  `rgba(255,255,255,0.72)`.
+- **Type:** Instrument Serif (headings, regular + italic) and Manrope
+  (UI/body), with JetBrains Mono for readouts and eyebrows.
+- **Shape:** `rounded-2xl` glass panels, pill buttons, soft shadows and SVG
+  wave dividers between dark and cream sections.
+- **Tokens** live in `tailwind.config.ts` and `app/globals.css` (`.glass`,
+  `.on-dark`, `.mint-glow`, `.grid-paper-dark`). The `cn()` helper extends
+  tailwind-merge with every custom font size so `text-display-xl` + `text-ink`
+  never cancels the size.
+- **Images:** `public/images/` with sources and licences in
+  `public/images/CREDITS.md`; the hero is the only `priority` image and every
+  photo has a blur placeholder.
+- **Motion:** GSAP + ScrollTrigger + Lenis, transform/opacity only, cleaned up
+  with `gsap.context`/`useGSAP`. Every timeline has a `prefers-reduced-motion`
+  path, and route changes use a 350ms forest curtain.
+
+### Verification
+
+```bash
+npm run build
+npx tsc --noEmit
+npm test
+npm run e2e          # includes e2e/design.spec.ts: 26 public + 14 dashboard pages,
+                     # 1440px and 390px, console errors, overflow, h1 size
+```
+
+Screenshots from the visual pass live in `docs/screenshots/`.
 
 ## Run it
 

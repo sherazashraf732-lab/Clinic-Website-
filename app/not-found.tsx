@@ -62,7 +62,7 @@ export default function NotFound() {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="1108" cy="62" r="4" fill="#C0711C">
+            <circle cx="1108" cy="62" r="4" fill="#5EE6A0">
               <animate
                 attributeName="r"
                 values="3;6;3"

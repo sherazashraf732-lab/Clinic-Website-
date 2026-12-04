@@ -4,9 +4,8 @@ import { medicalClinicJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { StickyHeader } from "@/components/motion/StickyHeader";
-import { CustomCursor } from "@/components/motion/CustomCursor";
 import { BackToTop } from "@/components/motion/BackToTop";
-import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
+import { PageCurtain } from "@/components/motion/PageCurtain";
 import { MobileBar } from "@/components/layout/MobileBar";
 import { Footer } from "@/components/sections/Footer";
 
@@ -23,13 +22,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <JsonLd data={medicalClinicJsonLd()} />
       <SmoothScroll>
         <StickyHeader />
-        <div className="h-20 md:h-24" aria-hidden="true" />
-        <AnnouncementBanner />
         <main id="main-content">{children}</main>
         <Footer />
+        <PageCurtain />
         <MobileBar />
         <BackToTop />
-        <CustomCursor />
       </SmoothScroll>
       <p className="sr-only">
         {clinic.name}, {fullAddress()}. Telephone {clinic.phone}. For emergencies call 911.

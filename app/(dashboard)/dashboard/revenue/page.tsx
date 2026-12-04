@@ -70,7 +70,7 @@ export default function RevenuePage() {
           <span className="mt-1 block text-[11px] text-ink-mute">{leaks.length} items to review</span>
         </div>
         <Stat label="Billed · 30 days" value={money(reconciliation.billedCents)} sub={`${reconciliation.invoicedVisits} invoiced visits`} />
-        <Stat label="Collected · 30 days" value={money(reconciliation.collectedCents)} tone="open" sub={`${reconciliation.completedVisits} completed visits`} />
+        <Stat label="Collected · 30 days" value={money(reconciliation.collectedCents)} tone="open" sub={`from ${reconciliation.paymentCount} payments`} />
         <Stat label="Open balance" value={money(aging.total)} tone={aging.total ? "urgent" : "default"} sub="30 / 60 / 90+ aging" />
       </div>
 

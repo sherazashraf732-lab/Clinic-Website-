@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { clinic } from "@/lib/data/clinic";
 import { SITE_URL } from "@/lib/utils";
 
-const display = Bricolage_Grotesque({
+const display = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-display",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
-const body = Instrument_Sans({
+const body = Manrope({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
@@ -62,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F3EC",
+  themeColor: "#0A241D",
   width: "device-width",
   initialScale: 1,
   colorScheme: "light",

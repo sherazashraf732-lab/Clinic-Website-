@@ -8,7 +8,7 @@ export default function Loading() {
       <svg viewBox="0 0 240 40" className="h-10 w-56" fill="none" aria-hidden="true">
         <path
           d="M0 22h52l6-3 6 8 6-16 7 24 7-15h40l6-2 6 5 6-5h42l7-4 6 10 6-7h34"
-          stroke="#C0711C"
+          stroke="#5EE6A0"
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -96,7 +96,7 @@ export function PulseCanvas({ className }: { className?: string }) {
       const gradient = context.createLinearGradient(0, 0, width, 0);
       gradient.addColorStop(0, "rgba(192, 113, 28, 0.18)");
       gradient.addColorStop(0.35, "rgba(192, 113, 28, 0.85)");
-      gradient.addColorStop(1, "#C0711C");
+      gradient.addColorStop(1, "#5EE6A0");
 
       context.strokeStyle = gradient;
       context.lineWidth = 1.6;
@@ -135,7 +135,7 @@ export function PulseCanvas({ className }: { className?: string }) {
         context.arc(leadingX, leadingY, 9, 0, Math.PI * 2);
         context.fill();
         context.beginPath();
-        context.fillStyle = "#C0711C";
+        context.fillStyle = "#5EE6A0";
         context.arc(leadingX, leadingY, 2.6, 0, Math.PI * 2);
         context.fill();
       }
@@ -222,7 +222,7 @@ export function PulseCanvas({ className }: { className?: string }) {
         <path
           d={fallbackPath}
           fill="none"
-          stroke="#C0711C"
+          stroke="#5EE6A0"
           strokeWidth="2"
           vectorEffect="non-scaling-stroke"
           strokeLinecap="round"

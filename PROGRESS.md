@@ -40,3 +40,47 @@ Notes:
 - 2026-12-03 — Boot guard refuses production + DEMO_MODE unless ALLOW_DEMO_IN_PROD=true.
 - Verification: build exit 0; `tsc --noEmit` clean; 72/72 Vitest; Playwright login→approve→outbox path.
 - Unverified: Lighthouse/CWV, live Supabase project, real Twilio/Resend/Anthropic calls (all deliberately stubbed).
+
+## Emerald Care redesign + browser review fixes (2026-12-04)
+
+### Part A — review fixes (complete)
+
+- [x] A1 — `cn()` now teaches tailwind-merge all custom font-size tokens; hero is no
+      longer collapsed to 16px. Added `lib/utils.test.ts` (3 cases).
+- [x] A2 — dashboard hydration errors were caused by a `<Logo>` link nested inside
+      the dashboard header's own link (`<a>` inside `<a>`), not by dates. The logo now
+      takes an `href`; all 14 staff pages hydrate with zero console errors.
+- [x] A3 — added `dueLabel()` ("overdue 4h" / "due in 4h") and deduped open tasks in
+      `lib/agents/core.ts` by role + title, so re-running agents never duplicates.
+- [x] A4 — dashboard panels can shrink (`min-width: 0`), tables scroll inside their
+      wrappers, the absolute `sr-only` label was contained. Home overflow came from the
+      removed booking section; new home is checked at 390px.
+- [x] A5 — one "Book a Visit" header button; hero/readout use one clinic-status source;
+      revenue "Collected" now says "from N payments" and reconciliation counts payments
+      inside the same 30-day window.
+
+### Part B — public redesign (complete)
+
+- [x] Tokens, fonts (Instrument Serif + Manrope), `public/images/` with `CREDITS.md`.
+- [x] New home: dark hero with real `/api/availability` booking card, glowing ECG,
+      glass stats bar, cream services rail with real services and counter, doctor quote
+      band with Clinic Readout and CSS 3D cross, then the existing lower sections.
+- [x] Shared header/footer, dark `PageHeader` band with wave edge on every inner page,
+      mobile bar, single-button header.
+- [x] Motion: hero timeline + parallax + count-ups, ECG draw, services stagger,
+      quote/portrait reveal, page curtain, header entrance; reduced-motion paths.
+- [x] Dashboard palette synced (forest rail text, mint accent) with no layout changes.
+
+### Part C — verification
+
+- [x] `npx tsc --noEmit` clean.
+- [x] `npm test` — 75/75 (adds 3 font-size merge tests).
+- [x] `npm run build` — see final summary.
+- [x] `npm run e2e` — approval flow + `e2e/design.spec.ts` across 26 public and 14
+      dashboard pages at 1440px and 390px (console, overflow, h1 size).
+- [x] Screenshots: `docs/screenshots/home-1440.png`, `home-390.png`, plus hero,
+      services and dashboard captures.
+- Remaining gaps: Lighthouse not run in this environment; `/media/care.mp4` does not
+      exist, so the hero shows the "Meet our doctors" link rather than a play button.
+      The clinic readout's lobby wait is the published 9-minute average, and the
+      "Today" label replaces the reference's unsupported live feed.

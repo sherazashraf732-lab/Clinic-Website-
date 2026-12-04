@@ -7,7 +7,7 @@ export type ButtonVariant = "primary" | "secondary" | "light" | "quiet" | "accen
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "btn-wipe inline-flex items-center justify-center gap-2.5 rounded-sm font-mono uppercase tracking-[0.13em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-55";
+  "btn-wipe inline-flex items-center justify-center gap-2.5 rounded-full font-mono uppercase tracking-[0.13em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-55";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-pine text-bone hover:bg-pine-deep",

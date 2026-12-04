@@ -193,6 +193,7 @@ export function agingBuckets(invoices: Invoice[], now: Date): AgingBuckets {
 export interface Reconciliation {
   completedVisits: number;
   invoicedVisits: number;
+  paymentCount: number;
   billedCents: number;
   collectedCents: number;
   gapCents: number;
@@ -214,12 +215,14 @@ export function reconcile(input: {
   const invoices = input.invoices.filter((i) => visitIds.has(i.visit_id) && i.status !== "void");
   const invoiceIds = new Set(invoices.map((i) => i.id));
   const billed = invoices.reduce((sum, invoice) => sum + invoice.total_cents, 0);
-  const collected = input.payments
-    .filter((payment) => invoiceIds.has(payment.invoice_id) && inWindow(payment.paid_at))
-    .reduce((sum, payment) => sum + payment.amount_cents, 0);
+  const payments = input.payments.filter(
+    (payment) => invoiceIds.has(payment.invoice_id) && inWindow(payment.paid_at),
+  );
+  const collected = payments.reduce((sum, payment) => sum + payment.amount_cents, 0);
   return {
     completedVisits: visits.length,
     invoicedVisits: invoices.length,
+    paymentCount: payments.length,
     billedCents: billed,
     collectedCents: collected,
     gapCents: Math.max(0, billed - collected),

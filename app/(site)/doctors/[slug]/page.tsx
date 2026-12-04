@@ -74,7 +74,8 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
       />
 
       <section className="border-b border-ink/10 bg-bone">
-        <div className="shell py-6">
+        <div className="on-dark bg-forest">
+        <div className="shell pb-6 pt-28">
           <Breadcrumbs
             items={[
               { name: "Our doctors", href: "/doctors" },
@@ -82,7 +83,8 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
             ]}
           />
         </div>
-        <div className="shell grid gap-10 pb-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:pb-16">
+        </div>
+        <div className="shell grid gap-10 pb-12 pt-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:pb-16">
           <Reveal>
             <div className="lg:sticky lg:top-28">
               <Portrait

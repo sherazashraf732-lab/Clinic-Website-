@@ -30,7 +30,7 @@ export function TraceDivider({
           className={animate ? "animate-trace" : undefined}
           strokeDasharray={animate ? "1200" : undefined}
         />
-        <path d="M0 15h600" stroke="#C0711C" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M0 15h600" stroke="#5EE6A0" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     </div>
   );

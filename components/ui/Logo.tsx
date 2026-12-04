@@ -16,7 +16,7 @@ export function LogoMark({
     <span
       className={cn(
         "grid h-9 w-9 shrink-0 place-items-center rounded-xs",
-        tone === "dark" ? "bg-pine text-bone" : "bg-bone text-pine",
+        tone === "dark" ? "bg-forest text-bone" : "bg-cream text-forest",
         className,
       )}
       aria-hidden="true"
@@ -24,7 +24,7 @@ export function LogoMark({
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
         <path
           d="M2 13h3.2l1.4-4.6 2.1 9.2L11 6.6l2.2 10.1 1.6-3.7H22"
-          stroke="#C0711C"
+          stroke="#5EE6A0"
           strokeWidth="1.7"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -37,13 +37,15 @@ export function LogoMark({
 export function Logo({
   tone = "dark",
   className,
+  href = "/",
 }: {
   tone?: "dark" | "light";
   className?: string;
+  href?: string;
 }) {
   return (
     <Link
-      href="/"
+      href={href}
       className={cn("group flex items-center gap-3", className)}
       aria-label="Northfield Family Medicine — home"
     >

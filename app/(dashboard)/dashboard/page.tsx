@@ -15,7 +15,7 @@ import { startOfDay, endOfDay, dateKey, formatClock } from "@/lib/agents/clock";
 import { agents } from "@/lib/agents";
 import { formatDateLong } from "@/lib/agents/clock";
 import { runAgentAction } from "../actions";
-import { relative, timeLabel } from "@/lib/dashboard/format";
+import { dueLabel, relative, timeLabel } from "@/lib/dashboard/format";
 import type { Severity } from "@/lib/db/types";
 
 export const metadata = { title: "Today" };
@@ -35,7 +35,17 @@ export default function TodayPage({
 
   const todayFindings = openFindings(5);
   const approvals = pendingApprovals();
-  const tasks = db.tasks.filter((t) => t.status === "open");
+  // Open tasks are deduped by role + title, matching the agent runner, so a
+  // store seeded before the runner fix never shows the same task twice.
+  const seenTasks = new Set<string>();
+  const tasks = db.tasks
+    .filter((t) => t.status === "open")
+    .filter((t) => {
+      const key = `${t.assigned_role}:${t.title}`;
+      if (seenTasks.has(key)) return false;
+      seenTasks.add(key);
+      return true;
+    });
   const runs = agents.map((agent) => ({ agent, run: latestRun(agent.key) }));
 
   const checkedIn = appointments.filter((a) => a.status === "checked_in").length;
@@ -171,7 +181,7 @@ export default function TodayPage({
                     <span>
                       <span className="block text-[13px] text-ink">{task.title}</span>
                       <span className="block text-[11.5px] text-ink-mute">
-                        {task.assigned_role.replace("_", " ")} · due {relative(task.due_at, now)}
+                        {task.assigned_role.replace("_", " ")} · {dueLabel(task.due_at, now)}
                       </span>
                     </span>
                     <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-mute">

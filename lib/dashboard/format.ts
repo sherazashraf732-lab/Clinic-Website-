@@ -35,6 +35,23 @@ export function relative(iso: string, now: Date): string {
   return `${days}d ago`;
 }
 
+/**
+ * Human due label: past → "overdue 4h", future → "due in 4h".
+ * Minutes under an hour, hours under two days, then days.
+ */
+export function dueLabel(iso: string, now: Date): string {
+  const diff = Math.round((new Date(iso).getTime() - now.getTime()) / 60_000);
+  const abs = Math.abs(diff);
+  if (abs < 1) return "due now";
+  const span =
+    abs < 60
+      ? `${Math.round(abs)}m`
+      : abs < 60 * 48
+        ? `${Math.round(abs / 60)}h`
+        : `${Math.round(abs / (60 * 24))}d`;
+  return diff < 0 ? `overdue ${span}` : `due in ${span}`;
+}
+
 export function humanKind(kind: string): string {
   return kind.replaceAll("_", " ");
 }
